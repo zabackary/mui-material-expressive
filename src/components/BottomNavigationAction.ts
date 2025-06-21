@@ -17,6 +17,7 @@ export default function bottomNavigationAction(
         overflow: "hidden",
         "& :first-child": {
           minHeight: "32px",
+          height: "32px",
           width: "64px",
           borderRadius: "16px",
           marginBottom: "4px",
@@ -33,41 +34,43 @@ export default function bottomNavigationAction(
         "&:before": {
           content: '""',
           position: "absolute",
-          top: "50%",
-          left: "50%",
-          width: "64px",
-          height: "100%",
+          width: "100%",
+          height: "32px",
+          top: "14px",
           backgroundColor: "transparent",
           zIndex: 0,
-          transform: "translate(-50%, -50%)",
-          transition: theme.transitions.create(["background-color", "width"]),
+          // transform: "translate(-50%, -50%)",
+          transition: theme.transitions.create([
+            "background-color",
+            "transform",
+          ]),
         },
         "&.Mui-selected": {
           "& :first-child": {
             color: theme.palette.onSecondaryContainer.main,
-            width: "64px",
+            // width: "64px",
+          },
+          "&:before": {
+            backgroundColor: theme.palette.secondaryContainer.main,
             animation: `${keyframes`
               from {
-                width: 36px;
+                clip-path: inset(0 calc(50% - 16px) 0 calc(50% - 16px) round 16px);
               }
               to {
-                width: 64px;
+                clip-path: inset(0 calc(50% - 32px) 0 calc(50% - 32px) round 16px);
               }
               `} ${theme.transitions.duration.standard}ms ${
               theme.transitions.easing.easeInOut
             }`,
           },
-          "&:before": {
-            backgroundColor: theme.palette.secondaryContainer.main,
-          },
         },
-        "&:not(.Mui-selected):not(:active) :first-child": {
+        "&:not(.Mui-selected):before": {
           animation: `${keyframes`
               from {
-                width: 64px;
+                clip-path: inset(0 calc(50% - 32px) 0 calc(50% - 32px) round 16px);
               }
               to {
-                width: 36px;
+                clip-path: inset(0 calc(50% - 16px) 0 calc(50% - 16px) round 16px);
               }
               `} ${theme.transitions.duration.standard}ms ${
             theme.transitions.easing.easeInOut
@@ -106,7 +109,7 @@ export default function bottomNavigationAction(
         },
       },
       iconOnly: {
-        "& :first-child": {
+        "& :first-child, &:before": {
           transform: "translateY(8px)",
         },
       },
