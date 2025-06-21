@@ -48,7 +48,7 @@ export default function bottomNavigationAction(
             width: "64px",
             animation: `${keyframes`
               from {
-                width: 48px;
+                width: 36px;
               }
               to {
                 width: 64px;
@@ -60,6 +60,18 @@ export default function bottomNavigationAction(
           "&:before": {
             backgroundColor: theme.palette.secondaryContainer.main,
           },
+        },
+        "&:not(.Mui-selected):not(:active) :first-child": {
+          animation: `${keyframes`
+              from {
+                width: 64px;
+              }
+              to {
+                width: 36px;
+              }
+              `} ${theme.transitions.duration.standard}ms ${
+            theme.transitions.easing.easeInOut
+          }`,
         },
         "&:hover": {
           "&:before": {
