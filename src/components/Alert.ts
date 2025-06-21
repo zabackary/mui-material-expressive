@@ -1,0 +1,17 @@
+import type { Theme } from "@mui/material";
+import type { MuiComponents } from ".";
+
+export type Alert = MuiComponents["MuiAlert"];
+
+export default function alert(theme: Theme): Alert {
+  return {
+    styleOverrides: {
+      root: {
+        borderRadius: 32,
+      },
+      icon: {
+        alignItems: "center",
+      },
+    },
+  };
+}
