@@ -77,7 +77,10 @@ export interface M3ColorTokens {
   scrim: string;
 }
 
-export type M3ThemeMode = "dark" | "light";
+export enum ThemeMode {
+  DARK,
+  LIGHT,
+}
 
 export interface M3ThemeScheme {
   light: M3ColorTokens;

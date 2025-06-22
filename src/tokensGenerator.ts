@@ -1,11 +1,11 @@
 import {
-  DynamicScheme,
-  type Theme,
   argbFromHex,
+  DynamicScheme,
   themeFromImage,
   themeFromSourceColor,
+  type Theme,
 } from "@material/material-color-utilities";
-import type { M3ThemeMode } from "./M3Theme";
+import { ThemeMode, type M3ColorTokens } from "./M3Theme";
 import getTokensFromDynamicScheme from "./getTokensFromDynamicScheme";
 
 /**
@@ -28,12 +28,26 @@ export enum Variant {
   FRUIT_SALAD,
 }
 
-function tokensFromTheme(theme: Theme, themeMode: M3ThemeMode) {
+/**
+ * Generate tokens from a theme scheme.
+ *
+ * @param theme The Material color theme to generate tokens for
+ * @param themeMode The mode of the theme; i.e. dark/light. Defaults to LIGHT
+ * @param variant Which variant to use; defaults to Variant.VIBRANT
+ * @param contrastLevel The contrast level in the interval [-1.0, 1.0] where -1.0 is minimum contrast, 0.0 is normal, and 1.0 is high contrast.
+ * @returns The tokens generated from the scheme.
+ */
+function tokensFromTheme(
+  theme: Theme,
+  themeMode: ThemeMode = ThemeMode.LIGHT,
+  variant: Variant = Variant.VIBRANT,
+  contrastLevel: number = 0.0
+): M3ColorTokens {
   const dynamicScheme = new DynamicScheme({
     sourceColorArgb: theme.source,
-    variant: Variant.VIBRANT,
-    contrastLevel: 0,
-    isDark: themeMode === "dark",
+    variant,
+    contrastLevel,
+    isDark: themeMode === ThemeMode.DARK,
     primaryPalette: theme.palettes.primary,
     neutralPalette: theme.palettes.neutral,
     neutralVariantPalette: theme.palettes.neutralVariant,
@@ -43,26 +57,53 @@ function tokensFromTheme(theme: Theme, themeMode: M3ThemeMode) {
   return getTokensFromDynamicScheme(dynamicScheme);
 }
 
+interface BaseTokensGenerationOptions {
+  themeMode?: ThemeMode;
+  variant?: Variant;
+  contrastLevel?: number;
+}
+
+export interface ColorTokensGenerationOptions
+  extends BaseTokensGenerationOptions {
+  baseColorHex: string;
+}
+
+export interface ImageTokensGenerationOptions
+  extends BaseTokensGenerationOptions {
+  baseImage: HTMLImageElement;
+}
+
+export type TokensGenerationOptions =
+  | ColorTokensGenerationOptions
+  | ImageTokensGenerationOptions;
+
 export function generateTokensFromSourceColor(
-  base: string,
-  themeMode: M3ThemeMode
+  generationOptions: ColorTokensGenerationOptions
 ) {
-  return tokensFromTheme(themeFromSourceColor(argbFromHex(base)), themeMode);
+  return tokensFromTheme(
+    themeFromSourceColor(argbFromHex(generationOptions.baseColorHex)),
+    generationOptions.themeMode,
+    generationOptions.variant,
+    generationOptions.contrastLevel
+  );
 }
 
 export async function generateTokensFromImage(
-  base: HTMLImageElement,
-  themeMode: M3ThemeMode
+  generationOptions: ImageTokensGenerationOptions
 ) {
-  return tokensFromTheme(await themeFromImage(base), themeMode);
+  return tokensFromTheme(
+    await themeFromImage(generationOptions.baseImage),
+    generationOptions.themeMode,
+    generationOptions.variant,
+    generationOptions.contrastLevel
+  );
 }
 
 export default async function generateTokens(
-  base: string | HTMLImageElement,
-  themeMode: M3ThemeMode
+  generationOptions: TokensGenerationOptions
 ) {
-  if (typeof base === "string") {
-    return generateTokensFromSourceColor(base, themeMode);
+  if ("baseColorHex" in generationOptions) {
+    return generateTokensFromSourceColor(generationOptions);
   }
-  return generateTokensFromImage(base, themeMode);
+  return generateTokensFromImage(generationOptions);
 }

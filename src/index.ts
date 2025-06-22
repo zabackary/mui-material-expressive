@@ -1,9 +1,14 @@
 export * as theme from "./M3Theme";
-export { default as M3ThemeProvider } from "./M3ThemeProvider";
-export type { M3ThemeProps } from "./M3ThemeProvider";
-export {
-  M3TokensContext,
-  default as M3TokensProvider,
-} from "./M3TokensContext";
 
-export { darkTestTheme, lightTestTheme } from "./testTheme";
+export { default as createM3Theme } from "./createM3Theme";
+export {
+  default as generateTokens,
+  generateTokensFromImage,
+  generateTokensFromSourceColor,
+  Variant,
+} from "./tokensGenerator";
+export type {
+  ColorTokensGenerationOptions,
+  ImageTokensGenerationOptions,
+  TokensGenerationOptions,
+} from "./tokensGenerator";

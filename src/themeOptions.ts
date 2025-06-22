@@ -1,8 +1,8 @@
 import type { ThemeOptions } from "@mui/material/styles";
-import type { M3ColorTokens, M3ThemeFonts, M3ThemeMode } from "./M3Theme";
+import { ThemeMode, type M3ColorTokens, type M3ThemeFonts } from "./M3Theme";
 
 export default function themeOptions(
-  mode: M3ThemeMode,
+  mode: ThemeMode,
   tokens: M3ColorTokens,
   fonts: M3ThemeFonts
 ): ThemeOptions {
@@ -18,7 +18,7 @@ export default function themeOptions(
       h5: { fontFamily: fonts.heading },
     },
     palette: {
-      mode,
+      mode: mode === ThemeMode.LIGHT ? "light" : "dark",
       primary: { main: tokens.primary, contrastText: tokens.onPrimary },
       onPrimary: { main: tokens.onPrimary, contrastText: tokens.primary },
       primaryContainer: {
@@ -142,5 +142,5 @@ export default function themeOptions(
       },
       divider: tokens.outline,
     },
-  } as ThemeOptions;
+  };
 }

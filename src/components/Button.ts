@@ -13,6 +13,13 @@ declare module "@mui/material/Button" {
     tertiary: true;
     surface: true;
   }
+  interface ButtonPropsSizeOverrides {
+    extraSmall: true;
+    small: true;
+    medium: true;
+    large: true;
+    extraLarge: true;
+  }
 }
 
 export default function button(theme: Theme): Button {
@@ -20,6 +27,7 @@ export default function button(theme: Theme): Button {
     styleOverrides: {
       root: {
         borderRadius: "50px",
+        transition: theme.transitions.create(["border-radius"]),
         textTransform: "none",
       },
       outlined: {
@@ -27,6 +35,61 @@ export default function button(theme: Theme): Button {
       },
     },
     variants: [
+      {
+        props: { size: "extraSmall" },
+        style: {
+          height: "32px",
+          padding: "0 12px",
+          fontSize: "14px",
+          "&:active": {
+            borderRadius: "8px",
+          },
+        },
+      },
+      {
+        props: { size: "small" },
+        style: {
+          height: "40px",
+          padding: "0 12px",
+          fontSize: "16px",
+          "&:active": {
+            borderRadius: "8px",
+          },
+        },
+      },
+      {
+        props: { size: "medium" },
+        style: {
+          height: "56px",
+          padding: "0 24px",
+          fontSize: "16px",
+          "&:active": {
+            borderRadius: "12px",
+          },
+        },
+      },
+      {
+        props: { size: "large" },
+        style: {
+          height: "96px",
+          padding: "0 48px",
+          fontSize: "24px",
+          "&:active": {
+            borderRadius: "16px",
+          },
+        },
+      },
+      {
+        props: { size: "extraLarge" },
+        style: {
+          height: "136px",
+          padding: "0 64px",
+          fontSize: "32px",
+          "&:active": {
+            borderRadius: "16px",
+          },
+        },
+      },
       {
         props: { variant: "elevated" },
         style: {
@@ -59,6 +122,23 @@ export default function button(theme: Theme): Button {
       },
       {
         props: { variant: "tonal" },
+        style: {
+          background: theme.palette.secondaryContainer.main,
+          color: theme.palette.onSecondaryContainer.main,
+          "&:hover": {
+            boxShadow: theme.shadows[1],
+            background: alpha(theme.palette.secondaryContainer.main, 0.8),
+          },
+          "&.Mui-disabled": {
+            background: alpha(theme.palette.secondaryContainer.main, 0.12),
+            color: alpha(theme.palette.secondaryContainer.main, 0.38),
+          },
+        },
+      },
+      // Internal variant for ButtonGroup
+      {
+        // @ts-ignore internal
+        props: { variant: "connected" },
         style: {
           background: theme.palette.secondaryContainer.main,
           color: theme.palette.onSecondaryContainer.main,
