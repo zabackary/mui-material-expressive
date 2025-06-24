@@ -14,9 +14,9 @@ export default function listItemButton(theme: Theme): ListItemButton {
             fontWeight: "bold",
           },
         },
-        "--mui-button-base-focus-ring-offset": "0px",
-        "--mui-button-base-focus-ring-radius": "4px",
-        "--mui-button-base-focus-ring-outer": 0,
+        // "--mui-button-base-focus-ring-offset": "0px",
+        // "--mui-button-base-focus-ring-radius": "4px",
+        // "--mui-button-base-focus-ring-outer": 0,
       },
     },
   };

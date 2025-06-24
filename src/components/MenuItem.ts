@@ -7,7 +7,7 @@ export default function menuItem(theme: Theme): MenuItem {
   return {
     styleOverrides: {
       root: {
-        "--mui-button-base-focus-ring-enable": 0,
+        // "--mui-button-base-focus-ring-enable": 0,
       },
     },
   };

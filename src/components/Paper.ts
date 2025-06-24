@@ -3,12 +3,6 @@ import type { MuiComponents } from ".";
 
 export type Paper = MuiComponents["MuiPaper"];
 
-declare module "@mui/material/Paper" {
-  interface PaperPropsVariantOverrides {
-    filled: true;
-  }
-}
-
 export default function paper(theme: Theme): Paper {
   return {
     styleOverrides: {

@@ -3,17 +3,6 @@ import type { MuiComponents } from ".";
 
 export type Chip = MuiComponents["MuiChip"];
 
-declare module "@mui/material/Chip" {
-  interface ChipPropsVariantOverrides {
-    outlined: true;
-    elevated: true;
-    tonal: true;
-  }
-  interface ChipPropsColorOverrides {
-    tertiary: true;
-  }
-}
-
 export default function chip(theme: Theme): Chip {
   return {
     variants: [
