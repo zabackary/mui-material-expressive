@@ -1,3 +1,5 @@
+/// <reference types="./overrides.d.ts" />
+
 export * as theme from "./M3Theme";
 
 export { default as createM3Theme } from "./createM3Theme";

@@ -9,7 +9,7 @@
     "isolatedModules": true,
     "jsx": "react-jsxdev",
     "moduleResolution": "node",
-    "noEmit": true,
+    "outDir": "./dist",
     "noFallthroughCasesInSwitch": true,
     "strict": true,
     "allowSyntheticDefaultImports": true,
@@ -19,5 +19,5 @@
     "verbatimModuleSyntax": true
   },
 
-  "exclude": ["**/node_modules", "supabase/**"]
+  "exclude": ["**/node_modules", "**/dist", "**/build", "**/storybook-static"]
 }
