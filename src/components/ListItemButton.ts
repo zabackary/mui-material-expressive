@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type ListItemButton = MuiComponents["MuiListItemButton"];
 
+declare module "@mui/material/ListItemButton" {}
+
 export default function listItemButton(theme: Theme): ListItemButton {
   return {
     styleOverrides: {

@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type Divider = MuiComponents["MuiDivider"];
 
+declare module "@mui/material/Divider" {}
+
 export default function divider(theme: Theme): Divider {
   return {
     styleOverrides: {

@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type AccordionSummary = MuiComponents["MuiAccordionSummary"];
 
+declare module "@mui/material/AccordionSummary" {}
+
 export default function accordionSummary(theme: Theme): AccordionSummary {
   return {
     styleOverrides: {

@@ -28,6 +28,8 @@ const EASING = "cubic-bezier(0.2, 0, 0, 1)"; // easing-emphasized from the token
 
 export type ButtonBase = MuiComponents["MuiButtonBase"];
 
+declare module "@mui/material/ButtonBase" {}
+
 export default function buttonBase(theme: Theme): ButtonBase {
   return {
     styleOverrides: {

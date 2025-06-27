@@ -110,8 +110,8 @@ export default function themeOptions(
         paper: tokens.surface,
       },
       onBackground: {
-        default: tokens.onBackground,
-        paper: tokens.onSurface,
+        main: tokens.onBackground,
+        contrastText: tokens.onSurface,
       },
 
       error: { main: tokens.error, contrastText: tokens.onError },

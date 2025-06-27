@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type AppBar = MuiComponents["MuiAppBar"];
 
+declare module "@mui/material/Accordion" {}
+
 export default function appBar(theme: Theme): AppBar {
   return {
     styleOverrides: {

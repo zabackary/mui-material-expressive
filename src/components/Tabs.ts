@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type Tabs = MuiComponents["MuiTabs"];
 
+declare module "@mui/material/Tabs" {}
+
 export default function tabs(theme: Theme): Tabs {
   return {
     styleOverrides: {

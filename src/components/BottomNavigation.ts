@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type BottomNavigation = MuiComponents["MuiBottomNavigation"];
 
+declare module "@mui/material/BottomNavigation" {}
+
 export default function bottomNavigation(theme: Theme): BottomNavigation {
   return {
     styleOverrides: {

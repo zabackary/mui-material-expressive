@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type Card = MuiComponents["MuiCard"];
 
+declare module "@mui/material/Card" {}
+
 export default function card(theme: Theme): Card {
   return {
     styleOverrides: {

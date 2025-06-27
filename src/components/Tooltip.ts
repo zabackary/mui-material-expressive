@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type Tooltip = MuiComponents["MuiTooltip"];
 
+declare module "@mui/material/Tooltip" {}
+
 export default function tooltip(theme: Theme): Tooltip {
   return {
     styleOverrides: {

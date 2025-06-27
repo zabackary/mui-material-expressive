@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type SnackbarContent = MuiComponents["MuiSnackbarContent"];
 
+declare module "@mui/material/SnackbarContent" {}
+
 export default function snackbarContent(theme: Theme): SnackbarContent {
   return {
     styleOverrides: {

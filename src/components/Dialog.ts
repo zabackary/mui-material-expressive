@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type Dialog = MuiComponents["MuiDialog"];
 
+declare module "@mui/material/Dialog" {}
+
 export default function dialog(theme: Theme): Dialog {
   return {
     styleOverrides: {

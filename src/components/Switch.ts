@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type Switch = MuiComponents["MuiSwitch"];
 
+declare module "@mui/material/Switch" {}
+
 export default function switchComponent(theme: Theme): Switch {
   return {
     styleOverrides: {

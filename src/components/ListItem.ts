@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type ListItem = MuiComponents["MuiListItem"];
 
+declare module "@mui/material/ListItem" {}
+
 export default function listItem(theme: Theme): ListItem {
   return {
     styleOverrides: {

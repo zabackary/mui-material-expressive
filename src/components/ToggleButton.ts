@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type ToggleButton = MuiComponents["MuiToggleButton"];
 
+declare module "@mui/material/ToggleButton" {}
+
 export default function toggleButton(theme: Theme): ToggleButton {
   return {
     styleOverrides: {

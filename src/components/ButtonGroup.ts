@@ -6,6 +6,26 @@ import type { MuiComponents } from ".";
 
 export type ButtonGroup = MuiComponents["MuiButtonGroup"];
 
+declare module "@mui/material/ButtonGroup" {
+  interface ButtonGroupPropsVariantOverrides {
+    elevated: true;
+    filled: true;
+    tonal: true;
+    connected: true;
+  }
+  interface ButtonGroupColorOverrides {
+    tertiary: true;
+    surface: true;
+  }
+  interface ButtonGroupPropsSizeOverrides {
+    extraSmall: true;
+    small: true;
+    medium: true;
+    large: true;
+    extraLarge: true;
+  }
+}
+
 export default function buttonGroup(theme: Theme): ButtonGroup {
   return {
     styleOverrides: {},

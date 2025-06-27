@@ -7,6 +7,8 @@ import type { MuiComponents } from ".";
 
 export type Accordion = MuiComponents["MuiAccordion"];
 
+declare module "@mui/material/Accordion" {}
+
 export default function accordion(theme: Theme): Accordion {
   return {
     styleOverrides: {

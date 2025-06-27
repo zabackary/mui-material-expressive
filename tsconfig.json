@@ -19,5 +19,11 @@
     "verbatimModuleSyntax": true
   },
 
-  "exclude": ["**/node_modules", "**/dist", "**/build", "**/storybook-static"]
+  "exclude": [
+    "**/node_modules",
+    "**/dist",
+    "**/build",
+    "**/storybook-static",
+    "**/stories"
+  ]
 }

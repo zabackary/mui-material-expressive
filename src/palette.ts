@@ -1,5 +1,5 @@
-declare module "@mui/material/styles" {
-  interface Palette {
+declare module "@mui/material/styles/createPalette" {
+  interface M3Palette {
     primary: PaletteColor;
     onPrimary: PaletteColor;
     primaryContainer: PaletteColor;
@@ -48,6 +48,15 @@ declare module "@mui/material/styles" {
     surfaceTint: PaletteColor;
     scrim: PaletteColor;
   }
+
+  interface M3PaletteOptions
+    extends Record<keyof M3Palette, PaletteColorOptions> {
+    mode: string;
+  }
+
+  interface Palette extends M3Palette {}
+
+  interface PaletteOptions extends M3PaletteOptions {}
 }
 
 export {};

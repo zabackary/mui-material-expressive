@@ -3,6 +3,8 @@ import type { MuiComponents } from ".";
 
 export type Drawer = MuiComponents["MuiDrawer"];
 
+declare module "@mui/material/Drawer" {}
+
 export default function drawer(theme: Theme): Drawer {
   return {
     styleOverrides: {
