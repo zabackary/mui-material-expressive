@@ -1,6 +1,6 @@
 {
   "name": "mui-material-expressive",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -9,8 +9,10 @@
       "default": "./dist/index.js"
     }
   },
+  "files": "dist/**/*",
   "scripts": {
     "build": "rollup -c",
+    "publish": "pnpm run build && npm publish",
     "test": "echo \"Error: no test specified\" && exit 1",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
