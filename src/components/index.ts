@@ -65,3 +65,34 @@ export default function themedComponents(theme: Theme): MuiComponents {
     MuiTooltip: tooltip(theme),
   };
 }
+
+// Export types from each component
+export {} from "./Accordion";
+export {} from "./AccordionSummary";
+export {} from "./Alert";
+export {} from "./AppBar";
+export {} from "./BottomNavigation";
+export {} from "./BottomNavigationAction";
+export {} from "./Button";
+export {} from "./ButtonBase";
+export {} from "./ButtonGroup";
+export {} from "./Card";
+export {} from "./Chip";
+export {} from "./CssBaseline";
+export {} from "./Dialog";
+export {} from "./Divider";
+export {} from "./Drawer";
+export {} from "./Fab";
+export {} from "./IconButton";
+export {} from "./ListItem";
+export {} from "./ListItemButton";
+export {} from "./ListItemIcon";
+export {} from "./MenuItem";
+export {} from "./Paper";
+export {} from "./Skeleton";
+export {} from "./SnackbarContent";
+export {} from "./Switch";
+export {} from "./Tab";
+export {} from "./Tabs";
+export {} from "./ToggleButton";
+export {} from "./Tooltip";

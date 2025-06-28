@@ -27,7 +27,12 @@ export default function button(theme: Theme): Button {
     styleOverrides: {
       root: {
         borderRadius: "50px",
-        transition: theme.transitions.create(["border-radius"]),
+        transition: theme.transitions.create([
+          "border-radius",
+          "box-shadow",
+          "background-color",
+          "border-color",
+        ]),
         textTransform: "none",
       },
       outlined: {

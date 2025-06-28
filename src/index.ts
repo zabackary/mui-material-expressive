@@ -12,3 +12,7 @@ export type {
   ImageTokensGenerationOptions,
   TokensGenerationOptions,
 } from "./tokensGenerator";
+
+export {} from "./palette";
+
+export {} from "./components/Accordion";

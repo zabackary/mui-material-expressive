@@ -1,4 +1,10 @@
-declare module "@mui/material/styles/createPalette" {
+import type {
+  PaletteColor,
+  PaletteColorOptions,
+  TypeBackground,
+} from "@mui/material";
+
+declare module "@mui/material/styles" {
   interface M3Palette {
     primary: PaletteColor;
     onPrimary: PaletteColor;
