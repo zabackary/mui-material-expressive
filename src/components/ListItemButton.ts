@@ -12,9 +12,6 @@ export default function listItemButton(theme: Theme): ListItemButton {
         "&.Mui-selected": {
           color: theme.palette.onSecondaryContainer.main,
           background: theme.palette.secondaryContainer.main,
-          "& > .MuiListItemText-root > .MuiListItemText-primary": {
-            fontWeight: "bold",
-          },
         },
         // "--mui-button-base-focus-ring-offset": "0px",
         // "--mui-button-base-focus-ring-radius": "4px",
