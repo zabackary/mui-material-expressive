@@ -207,7 +207,12 @@ export default function button(theme: Theme): Button {
         ]),
         textTransform: "none",
         letterSpacing: 0,
+        // Clear MUI's M2 shadows (e.g. on `contained` hover/active/focus).
+        // Variants that use M3 elevation set it below, which takes precedence.
         boxShadow: "none",
+        "&:hover, &:active, &.Mui-focusVisible": {
+          boxShadow: "none",
+        },
       },
     },
     variants: [
