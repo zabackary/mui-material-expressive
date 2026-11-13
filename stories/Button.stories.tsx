@@ -1,84 +1,121 @@
-// This file is borrowed from the mui-storybook project, which is licensed under
-// the MIT license.
-// https://github.com/saitharunsai/mui-storybook
+import { Button, Stack } from "@mui/material";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { AddIcon, SendIcon } from "./helpers";
 
-import { Button as MUIButton } from "@mui/material";
-import type { Meta, StoryObj } from "@storybook/react-vite/*";
-
-interface ButtonProps {
-  /**
-   * The variant to use.
-   * @default 'text'
-   */
-  variant?: "text" | "outlined" | "contained";
-  /**
-   * The color of the component. It supports those theme colors that make sense for this component.
-   * @default 'primary'
-   */
-  color?:
-    | "inherit"
-    | "primary"
-    | "secondary"
-    | "success"
-    | "error"
-    | "info"
-    | "warning";
-  /**
-   * If `true`, the button will take up the full width of its container.
-   * @default false
-   */
-  fullWidth?: boolean;
-  /**
-   * If `true`, the component is disabled.
-   * @default false
-   */
-  disabled?: boolean;
-  /**
-   * If `true`, no elevation is used.
-   * @default false
-   */
-  disableElevation?: boolean;
-  /**
-   * If `true`, the  keyboard focus ripple is disabled.
-   * @default false
-   */
-  disableFocusRipple?: boolean;
-
-  /**
-   * The URL to link to when the button is clicked.
-   * If defined, an `a` element will be used as the root node.
-   */
-  href?: string;
-  /**
-   * The size of the component.
-   * `small` is equivalent to the dense button styling.
-   * @default 'medium'
-   */
-  size?: "small" | "medium" | "large";
-  content?: string;
-}
-
-const Button: React.FC<ButtonProps> = ({ content = "Button", ...props }) => {
-  return <MUIButton {...props}>{content}</MUIButton>;
-};
+const variants = [
+  "text",
+  "outlined",
+  "contained",
+  "elevated",
+  "filled",
+  "tonal",
+] as const;
+const sizes = ["extraSmall", "small", "medium", "large", "extraLarge"] as const;
+const colors = [
+  "primary",
+  "secondary",
+  "tertiary",
+  "surface",
+  "error",
+  "inherit",
+] as const;
 
 const meta = {
   component: Button,
   args: {
-    variant: "text",
+    children: "Button",
+    variant: "filled",
     color: "primary",
-    fullWidth: false,
+    size: "small",
     disabled: false,
+    fullWidth: false,
     disableElevation: false,
-    disableFocusRipple: false,
-    size: "medium",
   },
-} as Meta<typeof Button>;
+  argTypes: {
+    variant: { control: "select", options: variants },
+    size: { control: "select", options: sizes },
+    color: { control: "select", options: colors },
+  },
+} satisfies Meta<typeof Button>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  render: (props) => <Button {...props} />,
-  args: {},
-};
+export const Default = {} satisfies Story;
+
+export const Variants = {
+  render: (args) => (
+    <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
+      {variants.map((variant) => (
+        <Button key={variant} {...args} variant={variant}>
+          {variant}
+        </Button>
+      ))}
+    </Stack>
+  ),
+  parameters: { controls: { exclude: ["variant", "children"] } },
+} satisfies Story;
+
+export const Sizes = {
+  render: (args) => (
+    <Stack
+      direction="row"
+      spacing={2}
+      useFlexGap
+      flexWrap="wrap"
+      alignItems="center"
+    >
+      {sizes.map((size) => (
+        <Button key={size} {...args} size={size}>
+          {size}
+        </Button>
+      ))}
+    </Stack>
+  ),
+  parameters: { controls: { exclude: ["size", "children"] } },
+} satisfies Story;
+
+export const Colors = {
+  args: { variant: "contained" },
+  render: (args) => (
+    <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
+      {colors.map((color) => (
+        <Button key={color} {...args} color={color}>
+          {color}
+        </Button>
+      ))}
+    </Stack>
+  ),
+  parameters: { controls: { exclude: ["color", "children"] } },
+} satisfies Story;
+
+export const WithIcons = {
+  render: (args) => (
+    <Stack direction="row" spacing={2}>
+      <Button {...args} startIcon={<AddIcon />}>
+        Create
+      </Button>
+      <Button {...args} endIcon={<SendIcon />}>
+        Send
+      </Button>
+    </Stack>
+  ),
+  parameters: { controls: { exclude: ["children"] } },
+} satisfies Story;
+
+export const Disabled = {
+  render: (args) => (
+    <Stack direction="row" spacing={2} useFlexGap flexWrap="wrap">
+      {variants.map((variant) => (
+        <Button key={variant} {...args} variant={variant} disabled>
+          {variant}
+        </Button>
+      ))}
+    </Stack>
+  ),
+  parameters: { controls: { exclude: ["variant", "disabled", "children"] } },
+} satisfies Story;
+
+export const Link = {
+  args: { href: "#", children: "Link button" },
+} satisfies Story;

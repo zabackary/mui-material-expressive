@@ -1,50 +1,97 @@
-import { Alert, type AlertProps } from "@mui/material";
+import { Alert, AlertTitle, Button, Stack } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-
-interface Props extends AlertProps {
-  content: string;
-}
 
 const meta = {
   component: Alert,
+  subcomponents: { AlertTitle },
   args: {
     severity: "info",
-    content: "This is an alert message.",
-    variant: "outlined",
+    variant: "standard",
+    children: "This is an alert message.",
   },
-} satisfies Meta<Props>;
+  argTypes: {
+    severity: {
+      control: "select",
+      options: ["success", "info", "warning", "error"],
+    },
+    variant: {
+      control: "select",
+      options: ["standard", "outlined", "filled"],
+    },
+  },
+} satisfies Meta<typeof Alert>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Info = {
-  render: ({ content, ...args }) => <Alert {...args}>{content}</Alert>,
   args: {
     severity: "info",
-    content: "This is an info alert message.",
+    children: "This is an info alert message.",
   },
 } satisfies Story;
 
 export const Success = {
-  render: ({ content, ...args }) => <Alert {...args}>{content}</Alert>,
   args: {
     severity: "success",
-    content: "This is a success alert message.",
+    children: "This is a success alert message.",
   },
 } satisfies Story;
 
 export const Warning = {
-  render: ({ content, ...args }) => <Alert {...args}>{content}</Alert>,
   args: {
     severity: "warning",
-    content: "This is a warning alert message.",
+    children: "This is a warning alert message.",
   },
 } satisfies Story;
 
-export const Error = {
-  render: ({ content, ...args }) => <Alert {...args}>{content}</Alert>,
+// Not exported as `Error` to avoid shadowing the global `Error`.
+export const ErrorSeverity = {
+  name: "Error",
   args: {
     severity: "error",
-    content: "This is an error alert message.",
+    children: "This is an error alert message.",
+  },
+} satisfies Story;
+
+export const WithTitleAndAction = {
+  args: {
+    children: (
+      <>
+        <AlertTitle>Update available</AlertTitle>A new version is ready to
+        install.
+      </>
+    ),
+    action: (
+      <Button color="inherit" size="extraSmall">
+        Update
+      </Button>
+    ),
+  },
+  argTypes: {
+    children: { control: false },
+    action: { control: false },
+  },
+} satisfies Story;
+
+export const AllVariants = {
+  render: (args) => (
+    <Stack spacing={2}>
+      {(["standard", "outlined", "filled"] as const).map((variant) =>
+        (["success", "info", "warning", "error"] as const).map((severity) => (
+          <Alert
+            key={`${variant}-${severity}`}
+            {...args}
+            variant={variant}
+            severity={severity}
+          >
+            {variant} {severity} alert
+          </Alert>
+        ))
+      )}
+    </Stack>
+  ),
+  parameters: {
+    controls: { exclude: ["severity", "variant", "children"] },
   },
 } satisfies Story;

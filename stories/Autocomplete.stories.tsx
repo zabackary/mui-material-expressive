@@ -15,7 +15,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const ComboBox: Story = {
+export const ComboBox = {
   render: () => (
     <Autocomplete
       disablePortal
@@ -25,8 +25,7 @@ export const ComboBox: Story = {
       renderInput={(params) => <TextField {...params} label="Movie" />}
     />
   ),
-  args: {},
-};
+} satisfies Story;
 
 // Top 100 films as rated by IMDb users. http://www.imdb.com/chart/top
 const top100Films = [
@@ -157,7 +156,7 @@ const top100Films = [
   { label: "Monty Python and the Holy Grail", year: 1975 },
 ];
 
-export function Playground() {
+function PlaygroundDemo() {
   const defaultProps = {
     options: top100Films,
     getOptionLabel: (option: FilmOptionType) => option.label,
@@ -220,7 +219,7 @@ export function Playground() {
         {...defaultProps}
         id="controlled-demo"
         value={value}
-        onChange={(event: any, newValue: FilmOptionType | null) => {
+        onChange={(_event, newValue: FilmOptionType | null) => {
           setValue(newValue);
         }}
         renderInput={(params) => (
@@ -325,3 +324,7 @@ interface FilmOptionType {
   label: string;
   year: number;
 }
+
+export const Playground = {
+  render: () => <PlaygroundDemo />,
+} satisfies Story;
