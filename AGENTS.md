@@ -140,4 +140,14 @@ Guidelines:
 
 - Use Conventional Commit prefixes, as the history does: `feat:`, `fix:`,
   `chore:`, `refactor:`.
-- Commit only when asked, and keep commits focused.
+- **Commit your work** when a task is done and `pnpm typecheck` and
+  `pnpm build` pass. You don't need to be asked. Keep commits focused, and
+  split unrelated changes into separate commits.
+- **Branch naming only applies in a git worktree.** If you're working in a
+  linked worktree, which is the case when `git rev-parse --git-dir` differs
+  from `git rev-parse --git-common-dir`, create a branch before committing. Use
+  a short, descriptive name with a Conventional Commit prefix, e.g.
+  `feat/fab-menu`, `fix/chip-outline-color`, or `chore/update-storybook`.
+  In the main checkout, commit to the current branch and don't create a new
+  one.
+- Don't push, merge into `main`, or rewrite published history unless asked.
