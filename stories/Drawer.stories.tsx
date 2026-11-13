@@ -1,42 +1,57 @@
 import {
   Box,
   Button,
+  Divider,
   Drawer,
   List,
   ListItem,
   ListItemButton,
   ListItemIcon,
   ListItemText,
+  ListSubheader,
   type DrawerProps,
 } from "@mui/material";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { FavoriteIcon, InboxIcon, SendIcon, SettingsIcon } from "./helpers";
 
-const destinations = [
-  { label: "Inbox", icon: <InboxIcon /> },
-  { label: "Sent", icon: <SendIcon /> },
-  { label: "Favorites", icon: <FavoriteIcon /> },
-  { label: "Settings", icon: <SettingsIcon /> },
+const sections = [
+  {
+    headline: "Mail",
+    destinations: [
+      { label: "Inbox", icon: <InboxIcon /> },
+      { label: "Sent", icon: <SendIcon /> },
+      { label: "Favorites", icon: <FavoriteIcon /> },
+    ],
+  },
+  {
+    headline: "Other",
+    destinations: [{ label: "Settings", icon: <SettingsIcon /> }],
+  },
 ];
 
+// The theme supplies the drawer width, padding, item height, headline and
+// label typography, and active-indicator styles from the M3 spec.
 function NavigationList() {
-  const [selected, setSelected] = useState(0);
-  return (
-    <List sx={{ width: 280, px: 1.5 }}>
-      {destinations.map(({ label, icon }, index) => (
-        <ListItem key={label} disablePadding>
-          <ListItemButton
-            selected={selected === index}
-            onClick={() => setSelected(index)}
-          >
-            <ListItemIcon>{icon}</ListItemIcon>
-            <ListItemText primary={label} />
-          </ListItemButton>
-        </ListItem>
-      ))}
-    </List>
-  );
+  const [selected, setSelected] = useState("Inbox");
+  return sections.map(({ headline, destinations }, sectionIndex) => (
+    <Fragment key={headline}>
+      {sectionIndex > 0 && <Divider sx={{ mx: 3.5 }} />}
+      <List subheader={<ListSubheader>{headline}</ListSubheader>}>
+        {destinations.map(({ label, icon }) => (
+          <ListItem key={label} disablePadding>
+            <ListItemButton
+              selected={selected === label}
+              onClick={() => setSelected(label)}
+            >
+              <ListItemIcon>{icon}</ListItemIcon>
+              <ListItemText primary={label} />
+            </ListItemButton>
+          </ListItem>
+        ))}
+      </List>
+    </Fragment>
+  ));
 }
 
 function ModalDrawerDemo({ open: initialOpen, ...props }: DrawerProps) {

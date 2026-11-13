@@ -11,9 +11,6 @@ export default function listItemIcon(theme: Theme): ListItemIcon {
       root: {
         color: "inherit",
         minWidth: 32,
-        "&.Mui-selected": {
-          fontWeight: "bold",
-        },
       },
     },
   };
