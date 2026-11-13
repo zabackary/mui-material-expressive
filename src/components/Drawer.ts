@@ -31,6 +31,7 @@ export default function drawer(theme: Theme): Drawer {
       },
       paper: {
         border: "0px",
+        boxShadow: "none",
         background: theme.palette.surfaceContainerHigh.main,
         color: theme.palette.surface.contrastText,
       },
