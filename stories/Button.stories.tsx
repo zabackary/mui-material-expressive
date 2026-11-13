@@ -10,7 +10,7 @@ interface ButtonProps {
    * The variant to use.
    * @default 'text'
    */
-  variant?: "text" | "outlined" | "contained";
+  variant?: "text" | "outlined" | "elevated" | "filled" | "tonal";
   /**
    * The color of the component. It supports those theme colors that make sense for this component.
    * @default 'primary'
@@ -51,10 +51,9 @@ interface ButtonProps {
   href?: string;
   /**
    * The size of the component.
-   * `small` is equivalent to the dense button styling.
-   * @default 'medium'
+   * @default 'small'
    */
-  size?: "small" | "medium" | "large";
+  size?: "extraSmall" | "small" | "medium" | "large" | "extraLarge";
   content?: string;
 }
 
@@ -71,7 +70,7 @@ const meta = {
     disabled: false,
     disableElevation: false,
     disableFocusRipple: false,
-    size: "medium",
+    size: "small",
   },
 } as Meta<typeof Button>;
 
