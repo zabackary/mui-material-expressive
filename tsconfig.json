@@ -10,6 +10,7 @@
     "jsx": "react-jsxdev",
     "moduleResolution": "node",
     "outDir": "./dist",
+    "rootDir": "./src",
     "noFallthroughCasesInSwitch": true,
     "strict": true,
     "allowSyntheticDefaultImports": true,
@@ -17,7 +18,8 @@
     "resolveJsonModule": true,
     "noUncheckedIndexedAccess": true,
     "verbatimModuleSyntax": true,
-    "declaration": true
+    "declaration": true,
+    "ignoreDeprecations": "6.0"
   },
 
   "exclude": [
