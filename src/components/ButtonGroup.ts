@@ -13,7 +13,7 @@ declare module "@mui/material/ButtonGroup" {
     tonal: true;
     connected: true;
   }
-  interface ButtonGroupColorOverrides {
+  interface ButtonGroupPropsColorOverrides {
     tertiary: true;
     surface: true;
   }

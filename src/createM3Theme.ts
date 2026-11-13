@@ -49,9 +49,10 @@ export default function createM3Theme(
     ].join(","),
   }
 ): Theme | Promise<Theme> {
+  const themeMode = tokenGenerationOptions.themeMode ?? ThemeMode.LIGHT;
   if ("baseImage" in tokenGenerationOptions) {
     return generateTokensFromImage(tokenGenerationOptions).then((tokens) => {
-      let theme = createTheme(themeOptions(ThemeMode.LIGHT, tokens, fonts));
+      let theme = createTheme(themeOptions(themeMode, tokens, fonts));
       theme.components = themedComponents(theme);
       theme = responsiveFontSizes(theme);
       return theme;
@@ -59,7 +60,7 @@ export default function createM3Theme(
   } else {
     let theme = createTheme(
       themeOptions(
-        ThemeMode.LIGHT,
+        themeMode,
         generateTokensFromSourceColor(tokenGenerationOptions),
         fonts
       )
