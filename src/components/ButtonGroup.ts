@@ -133,5 +133,10 @@ export default function buttonGroup(theme: Theme): ButtonGroup {
         },
       },
     ],
+    defaultProps: {
+      // Match MuiButton; otherwise the group passes MUI's default "medium"
+      // down to its buttons.
+      size: "small",
+    },
   };
 }
